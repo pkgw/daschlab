@@ -64,8 +64,10 @@ jobs:
         conda activate build
         set -x
 
+        conda install -y pytest
         python -c "import daschlab"
-      displayName: Smoketest
+        pytest
+      displayName: Testing
 
 - job: docs
   pool:

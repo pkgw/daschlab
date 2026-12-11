@@ -1,4 +1,16 @@
-# rc: minor bump
+# rc: micro bump
+
+- Fix merging of lightcurves that contain nondetections (#45, @anxkhn). Thanks
+  to @anxkhn for both reporting and solving the bug!
+- Remove the declared incompatibility with ipykernel 7.x, and instead require
+  pywwt 0.26.2, which fixes the relevant issue (#46, @pkgw).
+
+The DOI of this release is [xx.xxxx/dev-build.daschlab.version][vdoi].
+
+[vdoi]: https://doi.org/xx.xxxx/dev-build.daschlab.version
+
+
+# daschlab 1.1.0 (2026-10-22)
 
 - Add support for date filtering in `Session.exposures()`, which is powered by
   updates to the corresponding web API (#44). It is often easier to just fetch
@@ -15,9 +27,9 @@
 
 [pywwt-392]: https://github.com/WorldWideTelescope/pywwt/issues/392
 
-The DOI of this release is [xx.xxxx/dev-build.daschlab.version][vdoi].
+The DOI of this release is [10.5281/zenodo.23574176][vdoi].
 
-[vdoi]: https://doi.org/xx.xxxx/dev-build.daschlab.version
+[vdoi]: https://doi.org/10.5281/zenodo.23574176
 
 
 # daschlab 1.0.0 (2024-12-30)

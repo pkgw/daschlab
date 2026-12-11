@@ -640,7 +640,7 @@ def merge(lcs: List[Lightcurve]) -> Lightcurve:
             i_n_hits = det_n_hits[origin]
         else:
             i_lc = 0
-            i_row = (-origin) - 1
+            _, i_row = no_dets[-origin - 1]
             i_n_hits = 0
 
         row = lcs[i_lc][i_row]

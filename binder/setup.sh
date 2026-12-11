@@ -12,7 +12,7 @@ pip install \
   bokeh \
   dataclasses-json \
   ipyevents \
-  'ipykernel <7' \
+  ipykernel \
   jupyterlab \
   jupyterlab_widgets \
   nbclassic \
