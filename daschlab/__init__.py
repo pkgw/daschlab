@@ -73,7 +73,7 @@ __all__ = [
     "source_name_to_fs_name",
 ]
 
-__version__ = "1.1.0"  # cranko project-version
+__version__ = "1.1.1"  # cranko project-version
 
 
 if astropy.version.major < 6:
@@ -115,7 +115,7 @@ def get_version_doi() -> str:
     ========
     get_concept_doi : Get the DOI that identifies the *daschlab* software
     """
-    return "10.5281/zenodo.23574176"
+    return "10.5281/zenodo.25097942"
 
 
 def get_concept_doi() -> str:

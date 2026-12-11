@@ -19,13 +19,13 @@
     ],
     "language": "eng",
     "license": "MIT",
-    "publication_date": "2026-10-22",
-    "title": "daschlab 1.1.0",
+    "publication_date": "2026-12-11",
+    "title": "daschlab 1.1.1",
     "upload_type": "software",
-    "version": "1.1.0"
+    "version": "1.1.1"
   },
   "conceptdoi": "10.5281/zenodo.14537903",
-  "record_id": "23574176",
-  "doi": "10.5281/zenodo.23574176",
-  "bucket_link": "https://zenodo.org/api/files/1226e04a-ac3b-49f3-b756-9519a7c265d6"
+  "record_id": "25097942",
+  "doi": "10.5281/zenodo.25097942",
+  "bucket_link": "https://zenodo.org/api/files/24cb742a-b8c8-49eb-b41a-dd8697fcbf6e"
 }
