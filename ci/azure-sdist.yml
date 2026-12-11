@@ -56,24 +56,41 @@ jobs:
       targetPath: '$(Build.ArtifactStagingDirectory)/git-release'
       artifactName: git-release
 
+  - bash: |
+      set -euo pipefail
+
+      os_tag=Linux-x86_64
+
+      CONDA="$(mktemp -d)"
+      curl -fsSL https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-${os_tag}.sh >miniforge.sh
+      bash miniforge.sh -f -b -p "$CONDA"
+      rm -f miniforge.sh
+
+      cat >activate-conda.sh <<EOF
+      eval "\$($CONDA/bin/conda shell.bash hook)"
+      conda activate
+      EOF
+    displayName: Set up Conda activation
+
+  - bash: |
+      set -euo pipefail
+      source activate-conda.sh
+      set -x
+      export CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes  # See https://www.anaconda.com/docs/getting-started/tos-plugin#troubleshooting
+      conda config --add channels conda-forge
+      conda config --set channel_priority strict
+      conda install -y --file conda-requirements.txt
+    displayName: Activate conda-forge and set up dependencies
+
   # TODO: it seems that at the moment, there is no better way to create an
   # sdist than to invoke setup.py directly. People seem to be working on
   # alternatives but nothing is official yet.
 
   - bash: |
       set -euo pipefail
-      eval "$($CONDA/bin/conda shell.bash hook)"
+      source activate-conda.sh
       set -x
-      conda activate
-      conda config --add channels conda-forge
-      conda install -y --file conda-requirements.txt
-    displayName: Set up dependencies
 
-  - bash: |
-      set -euo pipefail
-      eval "$($CONDA/bin/conda shell.bash hook)"
-      conda activate
-      set -x
       python setup.py sdist
       tar tzf dist/*.tar.gz |sort
     displayName: Create sdist
