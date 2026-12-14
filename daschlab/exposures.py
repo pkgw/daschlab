@@ -54,6 +54,7 @@ from pywwt.layers import ImageLayer, TableLayer
 
 from .apiclient import ApiClient
 from .series import SERIES, SeriesKind
+from .tableutil import dasch_try_filled
 from .timeutil import dasch_time_as_isot, dasch_isots_as_time_array
 
 __all__ = ["Exposures", "ExposureReferenceType", "ExposureRow", "ExposureSelector"]
@@ -603,7 +604,7 @@ class ExposureSelector:
         """
         sess_refcat = self._exposures._sess()._refcat_name()
         col = self._exposures[f"lim_mag_{sess_refcat}"]
-        m = np.isfinite(col.filled(np.nan))
+        m = np.isfinite(dasch_try_filled(col, np.nan))
         return self._apply(m, **kwargs)
 
     def series(self, series: str, **kwargs) -> "Exposures":

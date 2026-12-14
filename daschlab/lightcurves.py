@@ -91,6 +91,7 @@ from .photometry import (
     Photometry,
     PhotometrySelector,
 )
+from .tableutil import dasch_try_filled
 
 __all__ = [
     "Lightcurve",
@@ -551,8 +552,8 @@ def merge(lcs: List[Lightcurve]) -> Lightcurve:
         if len(hits) == 1:
             i_lc, i_row = hits[0]
             row = lcs[i_lc][i_row]
-            mag = row["magcal_magdep"].filled(np.nan).value
-            umag = row["magcal_local_rms"].filled(np.nan).value
+            mag = dasch_try_filled(row["magcal_magdep"], np.nan).value
+            umag = dasch_try_filled(row["magcal_local_rms"], np.nan).value
 
             if np.isfinite(umag) and umag > 0:
                 mags[idx] = mag
@@ -583,7 +584,7 @@ def merge(lcs: List[Lightcurve]) -> Lightcurve:
         for j_lc, j_row in hits:
             row = lcs[j_lc][j_row]
             mag = row["magcal_magdep"]
-            absdelta = np.abs(mag.filled(np.nan).value - mean_mag)
+            absdelta = np.abs(dasch_try_filled(mag, np.nan).value - mean_mag)
 
             if best_absdelta is None or absdelta < best_absdelta:
                 best_absdelta = absdelta
