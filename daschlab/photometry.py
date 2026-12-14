@@ -40,6 +40,7 @@ from bokeh.plotting import figure, show
 import numpy as np
 
 from .series import SERIES, SeriesKind
+from .tableutil import dasch_try_filled
 
 __all__ = [
     "AFlags",
@@ -850,7 +851,7 @@ class PhotometrySelector:
             bad = lc.keep_only.any_aflags(filter)
         """
         m = (self._table["aflags"] & aflags) != 0
-        m = m.filled(False)  # do *not* affect rows where this column is masked
+        m = dasch_try_filled(m, False)  # do *not* affect rows where this column is masked
         return self._apply(m, **kwargs)
 
     def any_bflags(self, bflags: int, **kwargs) -> "Photometry":
@@ -884,7 +885,7 @@ class PhotometrySelector:
             full_cal = lc.keep_only.any_bflags(filter)
         """
         m = (self._table["bflags"] & bflags) != 0
-        m = m.filled(False)  # do *not* affect rows where this column is masked
+        m = dasch_try_filled(m, False)  # do *not* affect rows where this column is masked
         return self._apply(m, **kwargs)
 
     def local_id(self, local_id: int, **kwargs) -> "Photometry":
@@ -978,7 +979,7 @@ class PhotometrySelector:
         less-than rather than less-than-or-equals comparison.
         """
         m = self._table["magcal_magdep"] < cutoff_mag
-        m = m.filled(False)  # do *not* affect rows where this column is masked
+        m = dasch_try_filled(m, False)  # do *not* affect rows where this column is masked
         return self._apply(m, **kwargs)
 
     def detected_and_fainter(self, cutoff_mag: float, **kwargs) -> "Photometry":
@@ -1012,7 +1013,7 @@ class PhotometrySelector:
         greater-than rather than greater-than-or-equals comparison.
         """
         m = self._table["magcal_magdep"] > cutoff_mag
-        m = m.filled(False)  # do *not* affect rows where this column is masked
+        m = dasch_try_filled(m, False)  # do *not* affect rows where this column is masked
         return self._apply(m, **kwargs)
 
     def narrow(self, **kwargs) -> "Photometry":
