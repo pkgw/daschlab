@@ -20,7 +20,7 @@ import numpy as np
 from pywwt.layers import TableLayer
 
 from .apiclient import ApiClient
-
+from .tableutil import dasch_try_filled
 
 __all__ = ["RefcatSources", "RefcatSourceRow", "SourceReferenceType"]
 
@@ -156,7 +156,7 @@ class RefcatSources(Table):
             mag_limit = compat_table["stdmag"].max()
 
         compat_table["viz_mag"] = np.minimum(
-            compat_table["stdmag"].filled(mag_limit), mag_limit
+            dasch_try_filled(compat_table["stdmag"], mag_limit), mag_limit
         )
 
         wwt = sess.wwt()
