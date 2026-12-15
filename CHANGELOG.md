@@ -1,10 +1,15 @@
 # rc: micro bump
 
-- Try to avoid a crash with un-MaskedColumns in data tables (#47, @pkgw,
-  reported by @socamk). It appears that in some cases, daschlab could end up
-  working with plain Astropy table Column classes when it normally has
-  MaskedColumns, resulting in some operations crashing. Try to modify the
-  relevant code to work with either.
+- I realized that daschlab had no documentation of how to set it up to use an
+  API key! The functionality has been present from the start, but you would have
+  had to have investigated the source code to know how to use it. Proper
+  documentation is now available [on the DR7 website][dr7-apikeys], and daschlab
+  will now report its API key status upon session creation, including a docs
+  link (#48, @pkgw).
+- It appears that in some situations, daschlab could end up working with a
+  plain Astropy table column when it expected a masked one, leading to crashes
+  on missing methods. Try to set up the code to handle either case as
+  appropriate (reported by @socamk, #47, @pkgw).
 
 The DOI of this release is [xx.xxxx/dev-build.daschlab.version][vdoi].
 
