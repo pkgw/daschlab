@@ -49,7 +49,6 @@ import warnings
 from astropy.coordinates import Angle, SkyCoord
 from astropy.time import Time
 from astropy import units as u
-import astropy.utils.exceptions
 import astropy.version
 import numpy as np
 from pywwt.jupyter import connect_to_app, WWTJupyterWidget
@@ -73,7 +72,7 @@ __all__ = [
     "source_name_to_fs_name",
 ]
 
-__version__ = "1.1.1"  # cranko project-version
+__version__ = "1.1.2"  # cranko project-version
 
 
 if astropy.version.major < 6:
@@ -115,7 +114,7 @@ def get_version_doi() -> str:
     ========
     get_concept_doi : Get the DOI that identifies the *daschlab* software
     """
-    return "10.5281/zenodo.25097942"
+    return "10.5281/zenodo.25222505"
 
 
 def get_concept_doi() -> str:
@@ -1303,6 +1302,12 @@ def open_session(
         # Plant the citation seeds early
         print(f"You are running daschlab {__version__}, DOI {get_version_doi()}.")
         print("How to cite DASCH and daschlab: https://dasch.cfa.harvard.edu/citing/")
+
+        if os.environ.get("DASCHLAB_API_KEY"):
+            print("API key loaded from environment variable $DASCHLAB_API_KEY")
+        else:
+            print("API requests are _not_ using an API key, so low rate limits will apply.")
+            print("-- See: https://dasch.cfa.harvard.edu/dr7/web-apis/#api-keys")
 
     if source:
         root = "daschlab_" + source_name_to_fs_name(source)

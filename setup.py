@@ -34,7 +34,7 @@ project homepage].
 
 setup_args = dict(
     name="daschlab",  # cranko project-name
-    version="1.1.1",  # cranko project-version
+    version="1.1.2",  # cranko project-version
     description="DASCH data analysis",
     long_description=get_long_desc(),
     long_description_content_type="text/markdown",

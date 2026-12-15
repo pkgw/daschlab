@@ -1,3 +1,21 @@
+# daschlab 1.1.2 (2026-12-15)
+
+- I realized that daschlab had no documentation of how to set it up to use an
+  API key! The functionality has been present from the start, but you would have
+  had to have investigated the source code to know how to use it. Proper
+  documentation is now available [on the DR7 website][dr7-apikeys], and daschlab
+  will now report its API key status upon session creation, including a docs
+  link (#48, @pkgw).
+- It appears that in some situations, daschlab could end up working with a
+  plain Astropy table column when it expected a masked one, leading to crashes
+  on missing methods. Try to set up the code to handle either case as
+  appropriate (reported by @socamk, #47, @pkgw).
+
+The DOI of this release is [10.5281/zenodo.25222505][vdoi].
+
+[vdoi]: https://doi.org/10.5281/zenodo.25222505
+
+
 # daschlab 1.1.1 (2026-12-11)
 
 - Fix merging of lightcurves that contain nondetections (#45, @anxkhn). Thanks
