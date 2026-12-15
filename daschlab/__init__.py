@@ -49,7 +49,6 @@ import warnings
 from astropy.coordinates import Angle, SkyCoord
 from astropy.time import Time
 from astropy import units as u
-import astropy.utils.exceptions
 import astropy.version
 import numpy as np
 from pywwt.jupyter import connect_to_app, WWTJupyterWidget
@@ -1303,6 +1302,12 @@ def open_session(
         # Plant the citation seeds early
         print(f"You are running daschlab {__version__}, DOI {get_version_doi()}.")
         print("How to cite DASCH and daschlab: https://dasch.cfa.harvard.edu/citing/")
+
+        if os.environ.get("DASCHLAB_API_KEY"):
+            print("API key loaded from environment variable $DASCHLAB_API_KEY")
+        else:
+            print("API requests are _not_ using an API key, so low rate limits will apply.")
+            print("-- See: https://dasch.cfa.harvard.edu/dr7/web-apis/#api-keys")
 
     if source:
         root = "daschlab_" + source_name_to_fs_name(source)
